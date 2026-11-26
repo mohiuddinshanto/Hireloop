@@ -1,0 +1,21 @@
+.hl-display { font-family: var(--font-geist-sans), system-ui, sans-serif; letter-spacing: -0.03em; }
+.hl-body { font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+.hl-muted { color: #aaa4b8; }
+.hl-glass { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.hl-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .8rem 1.5rem; font-weight: 600; font-size: .9rem; white-space: nowrap; transition: background .2s,color .2s,border-color .2s; }
+.hl-btn-sm { padding: .55rem 1.2rem; }
+.hl-btn-lg { padding: .95rem 2rem; font-size: 1rem; }
+.hl-btn-primary { background: #7c3aed; color: #fff; box-shadow: 0 0 30px rgba(124,58,237,.35); }
+.hl-btn-primary:hover { background: #6d28d9; }
+.hl-btn-ghost { border: 1px solid rgba(255,255,255,.16); color: #f4f2fa; }
+.hl-btn-ghost:hover { background: rgba(255,255,255,.08); }
+.hl-btn-outline { border: 1px solid rgba(167,139,250,.5); color: #c4b5fd; }
+.hl-btn-outline:hover { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.hl-btn:focus-visible,.hl-body a:focus-visible,.hl-body button:focus-visible,.hl-body input:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+.hl-bare:focus-visible { outline: none; }
+.hl-dots { background-image: radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%); mask-image: radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%); }
+.hl-spin { transform-box: view-box; transform-origin: 50% 50%; animation: hl-spin 60s linear infinite; }
+.hl-spin-rev { animation-duration: 90s; animation-direction: reverse; }
+.hl-node { filter: drop-shadow(0 0 8px #a78bfa); }
+@keyframes hl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hl-spin { animation: none; } }
