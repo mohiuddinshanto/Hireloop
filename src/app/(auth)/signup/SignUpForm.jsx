@@ -55,7 +55,7 @@ export default function SignUpForm() {
         email: formData.email,
         password: formData.password,
         name: formData.name,
-        role,
+        accountType: role,
       });
 
       if (authError) {
@@ -149,7 +149,7 @@ export default function SignUpForm() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <Label>Subscription plan</Label>
+          <Label>Account type</Label>
           <RadioGroup defaultValue="seeker" name="role" orientation="horizontal" onChange={(value) => setRole(value)}>
             <Radio value="seeker">
               <Radio.Control><Radio.Indicator /></Radio.Control>

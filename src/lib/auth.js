@@ -18,8 +18,11 @@ export const auth = betterAuth({
   },
   user: {
     additionalFields: {
-      role: {
-        type: ["seeker", "recruiter"],
+      // `role` is owned by Better Auth's admin plugin and cannot be supplied
+      // by sign-up clients. Collect the public account choice separately and
+      // map it to the application's role on the server during user creation.
+      accountType: {
+        type: "string",
         defaultValue: "seeker",
         input: true,
       },
@@ -33,13 +36,17 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user) => ({
-          data: {
-            ...user,
-            role: user.role === "recruiter" ? "recruiter" : "seeker",
-            plan: user.role === "recruiter" ? "recruiter_free" : "seeker_free",
-          },
-        }),
+        before: async (user) => {
+          const { accountType, ...userData } = user;
+          const role = accountType === "recruiter" ? "recruiter" : "seeker";
+          return {
+            data: {
+              ...userData,
+              role,
+              plan: role === "recruiter" ? "recruiter_free" : "seeker_free",
+            },
+          };
+        },
       },
       update: {
         before: async (user, context) => {
