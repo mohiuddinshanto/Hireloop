@@ -2,7 +2,7 @@
 
 import { Description, Label, Radio, RadioGroup } from "@heroui/react";
 import React, { useState } from "react"; 
-import { Link, Button } from "@heroui/react";
+import { Link } from "@heroui/react";
 import { authClient } from "@/lib/auth-client"; 
 import { Eye, EyeSlash } from "@gravity-ui/icons";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -162,13 +162,13 @@ export default function SignUpForm() {
           </RadioGroup>
         </div>
 
-        <Button
+        <button
           type="submit"
-          isLoading={loading}
+          disabled={loading}
           className="w-full bg-white text-black font-semibold text-sm h-12 rounded-xl mt-2 hover:bg-gray-200 transition-all shadow-lg"
         >
           {loading ? "Creating Account..." : "Get Started"}
-        </Button>
+        </button>
       </form>
 
       <p className="text-center text-sm text-gray-500 mt-6">

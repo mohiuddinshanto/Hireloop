@@ -8,4 +8,5 @@ export const authClient = createAuthClient({
     ]
 })
 
-export const { signIn, signUp, useSession } = createAuthClient()
+// Keep all auth operations and session subscriptions on the same client store.
+export const { signIn, signUp, useSession } = authClient
