@@ -31,7 +31,10 @@ export default function SignUpForm() {
     };
 
     const code = error?.code || error?.cause?.code;
+    const status = error?.status || error?.statusCode || error?.response?.status;
     if (code && messagesByCode[code]) return messagesByCode[code];
+    if (status >= 500) return 'সার্ভারের ডাটাবেজে সংযোগ সমস্যা হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+    if (status === 429) return 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
 
     const message = error?.message || error?.error?.message;
     if (typeof message === 'string' && message.trim() && message !== 'Sign up failed!') {
