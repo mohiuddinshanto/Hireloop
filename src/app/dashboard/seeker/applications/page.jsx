@@ -6,7 +6,22 @@ import { getUserSession } from '@/lib/core/session';
 
 const SeekerApplicationsPage = async () => {
     const user = await getUserSession();
-    const jobs = await getApplicationsByApplicant(user?.id) || [];
+    let jobs = [];
+    let loadError = false;
+
+    try {
+        const applications = await getApplicationsByApplicant(user?.id);
+        if (Array.isArray(applications)) {
+            jobs = applications;
+        } else {
+            loadError = true;
+            console.error('Applications API returned an unexpected response.');
+        }
+    } catch (error) {
+        if (error?.digest?.startsWith('NEXT_REDIRECT')) throw error;
+        loadError = true;
+        console.error('Failed to load seeker applications:', error);
+    }
 
     // Formatter for MongoDB-style date objects or strings
     const formatDate = (dateObj) => {
@@ -30,6 +45,11 @@ const SeekerApplicationsPage = async () => {
                 </h2>
             </div>
 
+            {loadError ? (
+                <div role="alert" className="rounded-xl border border-red-900/50 bg-red-950/30 p-5 text-sm text-red-300">
+                    Your applications could not be loaded. Please try again in a moment.
+                </div>
+            ) : (
             <Table aria-label="Job Applications Table" shadow="sm">
                 <Table.ScrollContainer>
                     <Table.Content className="min-w-[800px]">
@@ -99,6 +119,7 @@ const SeekerApplicationsPage = async () => {
                     </Table.Content>
                 </Table.ScrollContainer>
             </Table>
+            )}
         </div>
     );
 };
