@@ -17,6 +17,22 @@ export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const getSignInErrorMessage = (error) => {
+    const code = error?.code || error?.cause?.code;
+    const status = error?.status || error?.statusCode || error?.response?.status;
+
+    if (code === 'INVALID_EMAIL') return 'সঠিক ইমেইল ঠিকানা লিখুন।';
+    if (code === 'INVALID_EMAIL_OR_PASSWORD' || code === 'INVALID_PASSWORD' || code === 'USER_NOT_FOUND' || status === 401) {
+      return 'ইমেইল অথবা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।';
+    }
+    if (status === 429) return 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+    if (status >= 500) return 'সার্ভারে সমস্যা হচ্ছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+
+    const message = error?.message || error?.error?.message;
+    if (typeof message === 'string' && message.trim() && message !== 'Sign in failed!') return message;
+    return 'লগইন করা যায়নি। ইমেইল ও পাসওয়ার্ড যাচাই করে আবার চেষ্টা করুন।';
+  };
+
   // ইনপুট চেঞ্জ হ্যান্ডলার
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -36,7 +52,7 @@ export default function SignInForm() {
       });
 
       if (authError) {
-        toast.error(authError.message || "Invalid email or password!", { id: loginToast });
+        toast.error(getSignInErrorMessage(authError), { id: loginToast });
         setLoading(false);
       } else {
         toast.success("Welcome back! Redirecting to home...", {
@@ -51,7 +67,7 @@ export default function SignInForm() {
         }, 1500);
       }
     } catch (err) {
-      toast.error("An unexpected error occurred. Please try again.", { id: loginToast });
+      toast.error(getSignInErrorMessage(err), { id: loginToast });
       setLoading(false);
       console.error(err);
     }

@@ -20,6 +20,27 @@ export default function SignUpForm() {
   const [role, setRole] = useState("seeker");
   const [passwordStrength, setPasswordStrength] = useState({ score: 0, label: '', color: '' });
 
+  const getSignUpErrorMessage = (error) => {
+    const messagesByCode = {
+      USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'এই ইমেইল দিয়ে আগে থেকেই অ্যাকাউন্ট আছে। লগ ইন করুন অথবা অন্য ইমেইল ব্যবহার করুন।',
+      USER_ALREADY_EXISTS: 'এই ইমেইল দিয়ে আগে থেকেই অ্যাকাউন্ট আছে। লগ ইন করুন অথবা অন্য ইমেইল ব্যবহার করুন।',
+      INVALID_EMAIL: 'সঠিক ইমেইল ঠিকানা লিখুন।',
+      PASSWORD_TOO_SHORT: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।',
+      PASSWORD_TOO_LONG: 'পাসওয়ার্ডটি অনেক বড়। ছোট পাসওয়ার্ড ব্যবহার করুন।',
+      FAILED_TO_CREATE_USER: 'অ্যাকাউন্ট তৈরি করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।',
+    };
+
+    const code = error?.code || error?.cause?.code;
+    if (code && messagesByCode[code]) return messagesByCode[code];
+
+    const message = error?.message || error?.error?.message;
+    if (typeof message === 'string' && message.trim() && message !== 'Sign up failed!') {
+      return message;
+    }
+
+    return 'সাইন আপ করা যায়নি। তথ্যগুলো যাচাই করে আবার চেষ্টা করুন।';
+  };
+
   const checkPasswordStrength = (password) => {
     let score = 0;
     if (password.length >= 6) score++;
@@ -59,7 +80,7 @@ export default function SignUpForm() {
       });
 
       if (authError) {
-        toast.error(authError.message || "Sign up failed!", { id: signupToast });
+        toast.error(getSignUpErrorMessage(authError), { id: signupToast });
         setLoading(false);
       } else {
         toast.success("Account created successfully! Redirecting to login...", {
@@ -75,7 +96,7 @@ export default function SignUpForm() {
         }, 2000);
       }
     } catch (err) {
-      toast.error("An unexpected error occurred. Please try again.", { id: signupToast });
+      toast.error(getSignUpErrorMessage(err), { id: signupToast });
       setLoading(false);
       console.error(err);
     }
