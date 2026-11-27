@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# HireLoop Frontend
 
-## Getting Started
+HireLoop is a job-search and hiring platform for job seekers and recruiters. This directory contains the Next.js web application and its Better Auth endpoints.
 
-First, run the development server:
+## Features
+
+- Browse jobs and companies, and apply to jobs as a seeker.
+- Create recruiter profiles and manage job listings.
+- Sign up and sign in with email and password using Better Auth.
+- Manage subscriptions through Stripe Checkout and verified webhooks.
+- Upload profile and company images through the backend API.
+
+## Requirements
+
+- Node.js 20.9 or newer
+- npm
+- A MongoDB database (Atlas works)
+- The HireLoop backend running locally, or its deployed API URL
+
+## Run locally
+
+From this directory:
+
+```bash
+npm install
+```
+
+Copy `.env.example` to `.env`, fill in the values described below, then start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Description |
+| --- | --- | --- |
+| `MONGODB_URI` | Yes | MongoDB connection string used by Better Auth. Keep credentials private. |
+| `AUTH_DB_NAME` | Yes | MongoDB database containing Better Auth users and sessions. |
+| `BETTER_AUTH_SECRET` | Yes | Long, random secret used by Better Auth. Use the same value across frontend instances. |
+| `BETTER_AUTH_URL` | Yes | Full origin of this frontend, including protocol, such as `http://localhost:3000` or `https://your-site.vercel.app`. Do not omit `https://` in production. |
+| `NEXT_PUBLIC_BASE_URL` | Yes | Base URL of the HireLoop Express backend, such as `http://localhost:5000` or `https://your-api.example.com`. |
+| `STRIPE_SECRET_KEY` | For billing | Stripe secret key used to create Checkout sessions. |
+| `IMGBB_API_KEY` | For image uploads | ImgBB API key used by the upload route. |
 
-## Learn More
+Never commit `.env` or put secret keys in `NEXT_PUBLIC_` variables. In Vercel, configure these values in the project's Environment Variables settings and redeploy after changing them.
 
-To learn more about Next.js, take a look at the following resources:
+## Frontend and backend URLs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The Next.js app serves the website and `/api/auth/*` Better Auth routes. The Express backend serves the application API on `/api/*` and a health endpoint at `/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For local development, use:
 
-## Deploy on Vercel
+```dotenv
+BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_BASE_URL=http://localhost:5000
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+For deployment, `BETTER_AUTH_URL` must be a complete URL with `https://`; `NEXT_PUBLIC_BASE_URL` must point to the separately deployed backend. Set the backend's `CLIENT_URL` to the frontend origin.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Commands
+
+```bash
+npm run dev     # Start the development server
+npm run build   # Create a production build
+npm run start   # Serve the production build
+npm run lint    # Run ESLint
+```
+
+## Deploy to Vercel
+
+Import the repository into Vercel and set the project **Root Directory** to `hireloop_client`. Use the commands above or Vercel's Next.js defaults. Add all required environment variables for the correct deployment environments. Ensure `BETTER_AUTH_URL` includes `https://` and `NEXT_PUBLIC_BASE_URL` points to the deployed backend before building.
+
+## Related project
+
+The Express API, its environment template, and deployment notes are in [`../hireloop-server`](../hireloop-server/README.md).
